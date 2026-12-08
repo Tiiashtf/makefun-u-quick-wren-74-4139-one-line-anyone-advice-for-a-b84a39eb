@@ -27,6 +27,11 @@ CLICHES = ("journey", "chapter", "silver lining", "new beginning",
            "fresh start", "one day at a time", "believe in yourself",
            "everything happens for a reason", "turn the page")
 
+# Scolding words break the warmth the line needs, however true the
+# advice underneath them is; a mirror note should never nag.
+SCOLDS = ("should", "must", "just try harder", "stop feeling",
+          "get over it", "no excuses")
+
 # Each candidate: (line, tags).  Tags name the qualities scored below.
 CANDIDATES = [
     (
@@ -81,6 +86,8 @@ def score(line, tags):
         return -1
     lowered = line.lower()
     if any(phrase in lowered for phrase in CLICHES):
+        return -1
+    if any(phrase in lowered for phrase in SCOLDS):
         return -1
     # One sentence: a single closing full stop, no other terminators.
     if not line.endswith(".") or line.count(".") != 1:
